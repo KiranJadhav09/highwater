@@ -1,5 +1,9 @@
 // Fetch the latest river and weather readings and turn them into an outlook for each river.
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { CUT, features, rate, reasons, RIVERS, score, type Rating, type River } from "./model.ts";
+
+// Node gives each address 250 ms to connect, which is too short for a server on another continent.
+setDefaultAutoSelectFamilyAttemptTimeout(3000);
 
 const DAY = 86_400_000;
 const MAX_AGE_DAYS = 3; // older river readings are not good enough to warn from

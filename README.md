@@ -47,6 +47,7 @@ flowchart LR
 
 ## What went wrong
 - **The percentages were too confident.** The first version showed "83% chance". On the test years, rivers scored above 80% rose only 62 of 119 times, because the model learned from rain that fell and now works from forecasts. The app shows the track record instead.
+- **It worked on a laptop and failed in Kubernetes.** Node allows 250 ms to connect to each address, and the US river service can take longer from another continent. The limit is now 3 seconds.
 - **The old river service was down** during development, so the project uses its replacement.
 
 ## Limits
