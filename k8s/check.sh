@@ -2,6 +2,11 @@
 # Deploy to the current cluster, then update it while asking it for answers. Fails if any are lost.
 set -euo pipefail
 cd "$(dirname "$0")"
+show() {
+  kubectl logs asker
+  kubectl get events --sort-by=.lastTimestamp \
+    -o custom-columns=TIME:.lastTimestamp,REASON:.reason,NAME:.involvedObject.name | tail -20
+}
 kubectl apply -f highwater.yaml
 kubectl rollout status deployment/highwater --timeout=120s
 kubectl delete pod asker --ignore-not-found --wait
@@ -11,8 +16,16 @@ kubectl run asker --image=highwater:local --image-pull-policy=IfNotPresent --res
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {
       while (Date.now() < end) {
-        try { (await fetch("http://highwater/api/health", { headers: { connection: "close" } })).ok ? ok++ : lost++; }
-        catch { lost++; }
+        const t = Date.now();
+        try {
+          const r = await fetch("http://highwater/api/health", { headers: { connection: "close" } });
+          await r.text();
+          if (!r.ok) throw new Error(r.status);
+          ok++;
+        } catch (e) {
+          lost++;
+          console.log(new Date(t).toISOString(), "lost after", Date.now() - t, "ms:", e.message, e.cause?.code, e.cause?.message);
+        }
         await wait(20);
       }
       console.log(`${ok} answered, ${lost} lost`);
@@ -21,5 +34,5 @@ kubectl run asker --image=highwater:local --image-pull-policy=IfNotPresent --res
 kubectl wait pod/asker --for=condition=Ready --timeout=60s
 kubectl rollout restart deployment/highwater
 kubectl rollout status deployment/highwater --timeout=120s
-kubectl wait pod/asker --for=jsonpath='{.status.phase}'=Succeeded --timeout=60s || { kubectl logs asker; exit 1; }
-kubectl logs asker
+kubectl wait pod/asker --for=jsonpath='{.status.phase}'=Succeeded --timeout=60s || { show; exit 1; }
+show

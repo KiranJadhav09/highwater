@@ -2,6 +2,8 @@
 
 **Which rivers may rise next?** A two-day outlook for 11 US rivers, from live gauges and rain forecasts, with the reasons and the track record behind every rating.
 
+**[Open the live site](https://highwater-xi.vercel.app)**
+
 ![Highwater showing a rating, two weeks of flow and rain, and what moves the rating](docs/images/home.png)
 
 **The problem.** People who close roads, move equipment or check on campsites need a day or two of notice that a river will rise. Forecasts and gauges are public, but reading them together for many rivers is slow.
