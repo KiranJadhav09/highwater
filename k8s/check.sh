@@ -12,9 +12,13 @@ kubectl rollout status deployment/highwater --timeout=120s
 kubectl delete pod asker --ignore-not-found --wait
 kubectl run asker --image=highwater:local --image-pull-policy=IfNotPresent --restart=Never --command -- \
   node -e '
-    let ok = 0, lost = 0, end = Date.now() + 30000;
+    let ok = 0, lost = 0;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {
+      // A new cluster needs a moment before names can be looked up. Count from the first answer on.
+      while (!(await fetch("http://highwater/api/health").catch(() => null))?.ok) await wait(200);
+      console.log("asking");
+      const end = Date.now() + 30000;
       while (Date.now() < end) {
         const t = Date.now();
         try {
@@ -32,6 +36,8 @@ kubectl run asker --image=highwater:local --image-pull-policy=IfNotPresent --res
       process.exit(lost || ok < 100 ? 1 : 0);
     })();'
 kubectl wait pod/asker --for=condition=Ready --timeout=60s
+for _ in {1..60}; do kubectl logs asker | grep -q asking && break; sleep 1; done
+kubectl logs asker | grep -q asking
 kubectl rollout restart deployment/highwater
 kubectl rollout status deployment/highwater --timeout=120s
 kubectl wait pod/asker --for=jsonpath='{.status.phase}'=Succeeded --timeout=60s || { show; exit 1; }
