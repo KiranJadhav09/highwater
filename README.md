@@ -89,8 +89,3 @@ uv run pytest
 River data: [US Geological Survey](https://api.waterdata.usgs.gov), public domain; recent readings are provisional. Weather: [Open-Meteo](https://open-meteo.com), CC BY 4.0, free for non-commercial use.
 
 The idea comes from the extreme weather project at [AUT's AI Research Centre](https://airc.aut.ac.nz/our-projects). This is independent work and is not connected to the centre.
-
-## More projects
-- [BijakVidhi](https://github.com/KiranJadhav09/bijakvidhi): turns messy invoice exports into valid European e-invoices
-- [Redline](https://github.com/KiranJadhav09/redline): finds and tests what companies change in their yearly risk reports
-- [CareGap](https://github.com/KiranJadhav09/caregap): finds patients overdue for preventive care, without showing the AI any record
