@@ -17,6 +17,7 @@ pythonpath = ["model"]
 
 [tool.ruff]
 line-length = 100
+src = ["model"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

@@ -5,9 +5,9 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
-from train import counts, rises
 
 import data
+from train import counts, rises
 
 
 @pytest.fixture
