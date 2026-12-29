@@ -31,7 +31,7 @@ def features(flow: pd.Series, rain: pd.Series, temp: pd.Series, next1, next2, sc
     Rain is measured against what is heavy for that river, as 40 mm means more in some places.
     """
     level = np.log((flow + 1) / (scale["high"] + 1))
-    angle = 2 * np.pi * flow.index.dayofyear / 365.25
+    angle = 2 * np.pi * flow.index.day_of_year / 365.25
     heavy, both, month = scale["rain_3d"], next1 + next2, rain.rolling(30).sum()
     return pd.DataFrame(
         {

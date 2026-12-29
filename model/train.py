@@ -73,6 +73,32 @@ def export(pipe, cut, scales) -> dict:
     }
 
 
+def record(y, score, cut) -> list[dict]:
+    """How often rivers really rose at each rating, on the test years.
+
+    The raw score is too sure of itself with real forecasts: above 0.8 it was right about half
+    the time. The app therefore shows this record and never the score.
+    """
+    y, score, edges = np.asarray(y), np.asarray(score), [0, 0.05, cut, 0.8, 1.01]
+    out = []
+    for low, high in zip(edges, edges[1:], strict=False):
+        here = (score >= low) & (score < high)
+        out.append({"from": low, "days": int(here.sum()), "rose": int(y[here].sum())})
+    return out
+
+
+def series(raw: dict, day: pd.Timestamp) -> dict:
+    """The raw readings behind one row, so the service's own feature code can be checked too."""
+    w = raw["weather"]
+    at = w["time"].index(str(day.date()))
+    flow_days = [str((day - pd.Timedelta(days=d)).date()) for d in (3, 2, 1, 0)]
+    return {
+        "flow": [raw["flow"][d] for d in flow_days],
+        "rain": w["precipitation_sum"][at - 29 : at + 3],
+        "temp": w["temperature_2m_mean"][at],
+    }
+
+
 def main() -> None:
     tables, scales = [], {}
     for river in rivers():
@@ -102,14 +128,23 @@ def main() -> None:
     print(json.dumps(out, indent=1))
     (ROOT / "app/server").mkdir(parents=True, exist_ok=True)
     saved = export(line, cuts["logistic_regression"], scales)
+    saved["record"] = record(
+        test["y"], models["logistic_regression"](test), cuts["logistic_regression"]
+    )
     (ROOT / "app/server/model.json").write_text(json.dumps(saved, indent=1) + "\n")
 
+    chosen, _cut = models["logistic_regression"], cuts["logistic_regression"]
     sample = pd.concat([tune[tune["y"] == 1].head(150), tune[tune["y"] == 0].iloc[::200]])
+    raw = {r["id"]: json.loads((RAW / f"{r['id']}.json").read_text()) for r in rivers()}
     check = [
-        {"x": row[FEATURES].astype(float).tolist(), "p": float(p)}
-        for (_, row), p in zip(
-            sample.iterrows(), models["logistic_regression"](sample), strict=True
-        )
+        {
+            "river": row["river"],
+            "day": str(day.date()),
+            "series": series(raw[row["river"]], day),
+            "x": row[FEATURES].astype(float).tolist(),
+            "p": float(p),
+        }
+        for (day, row), p in zip(sample.iterrows(), chosen(sample), strict=True)
     ]
     (ROOT / "app/tests").mkdir(parents=True, exist_ok=True)
     (ROOT / "app/tests/parity.json").write_text(json.dumps(check) + "\n")

@@ -1,0 +1,185 @@
+{
+  "rows": {
+    "train": 50821,
+    "tune": 19553,
+    "test": 7667
+  },
+  "tune": {
+    "logistic_regression": {
+      "average_precision": 0.553,
+      "hits": 266,
+      "false_alarms": 278,
+      "missed": 162,
+      "caught": 0.621,
+      "alarms_that_were_right": 0.489,
+      "csi": 0.377
+    },
+    "boosted_trees": {
+      "average_precision": 0.552,
+      "hits": 261,
+      "false_alarms": 302,
+      "missed": 167,
+      "caught": 0.61,
+      "alarms_that_were_right": 0.464,
+      "csi": 0.358
+    },
+    "rain_only": {
+      "average_precision": 0.323,
+      "hits": 166,
+      "false_alarms": 313,
+      "missed": 262,
+      "caught": 0.388,
+      "alarms_that_were_right": 0.347,
+      "csi": 0.224
+    },
+    "river_level_only": {
+      "average_precision": 0.095,
+      "hits": 128,
+      "false_alarms": 1014,
+      "missed": 300,
+      "caught": 0.299,
+      "alarms_that_were_right": 0.112,
+      "csi": 0.089
+    }
+  },
+  "test": {
+    "logistic_regression": {
+      "average_precision": 0.481,
+      "hits": 123,
+      "false_alarms": 186,
+      "missed": 34,
+      "caught": 0.783,
+      "alarms_that_were_right": 0.398,
+      "csi": 0.359,
+      "rises": 81,
+      "warned": 76,
+      "false_alarm_days_per_river_per_year": 8.7
+    },
+    "boosted_trees": {
+      "average_precision": 0.543,
+      "hits": 115,
+      "false_alarms": 173,
+      "missed": 42,
+      "caught": 0.732,
+      "alarms_that_were_right": 0.399,
+      "csi": 0.348,
+      "rises": 81,
+      "warned": 72,
+      "false_alarm_days_per_river_per_year": 8.1
+    },
+    "rain_only": {
+      "average_precision": 0.292,
+      "hits": 81,
+      "false_alarms": 189,
+      "missed": 76,
+      "caught": 0.516,
+      "alarms_that_were_right": 0.3,
+      "csi": 0.234,
+      "rises": 81,
+      "warned": 59,
+      "false_alarm_days_per_river_per_year": 8.8
+    },
+    "river_level_only": {
+      "average_precision": 0.117,
+      "hits": 54,
+      "false_alarms": 323,
+      "missed": 103,
+      "caught": 0.344,
+      "alarms_that_were_right": 0.143,
+      "csi": 0.113,
+      "rises": 81,
+      "warned": 41,
+      "false_alarm_days_per_river_per_year": 15.1
+    }
+  },
+  "test_by_river": {
+    "Buffalo River": {
+      "hits": 10,
+      "false_alarms": 10,
+      "missed": 4,
+      "caught": 0.714,
+      "alarms_that_were_right": 0.5,
+      "csi": 0.417
+    },
+    "Baron Fork": {
+      "hits": 11,
+      "false_alarms": 12,
+      "missed": 7,
+      "caught": 0.611,
+      "alarms_that_were_right": 0.478,
+      "csi": 0.367
+    },
+    "Nehalem River": {
+      "hits": 13,
+      "false_alarms": 23,
+      "missed": 1,
+      "caught": 0.929,
+      "alarms_that_were_right": 0.361,
+      "csi": 0.351
+    },
+    "South Fork Coquille River": {
+      "hits": 16,
+      "false_alarms": 21,
+      "missed": 1,
+      "caught": 0.941,
+      "alarms_that_were_right": 0.432,
+      "csi": 0.421
+    },
+    "Naselle River": {
+      "hits": 17,
+      "false_alarms": 17,
+      "missed": 1,
+      "caught": 0.944,
+      "alarms_that_were_right": 0.5,
+      "csi": 0.486
+    },
+    "Elder Creek": {
+      "hits": 18,
+      "false_alarms": 35,
+      "missed": 2,
+      "caught": 0.9,
+      "alarms_that_were_right": 0.34,
+      "csi": 0.327
+    },
+    "Chattooga River": {
+      "hits": 9,
+      "false_alarms": 19,
+      "missed": 4,
+      "caught": 0.692,
+      "alarms_that_were_right": 0.321,
+      "csi": 0.281
+    },
+    "Little Tennessee River": {
+      "hits": 11,
+      "false_alarms": 16,
+      "missed": 1,
+      "caught": 0.917,
+      "alarms_that_were_right": 0.407,
+      "csi": 0.393
+    },
+    "South Fork Kentucky River": {
+      "hits": 8,
+      "false_alarms": 13,
+      "missed": 9,
+      "caught": 0.471,
+      "alarms_that_were_right": 0.381,
+      "csi": 0.267
+    },
+    "Lycoming Creek": {
+      "hits": 9,
+      "false_alarms": 10,
+      "missed": 3,
+      "caught": 0.75,
+      "alarms_that_were_right": 0.474,
+      "csi": 0.409
+    },
+    "La Moine River": {
+      "hits": 1,
+      "false_alarms": 10,
+      "missed": 1,
+      "caught": 0.5,
+      "alarms_that_were_right": 0.091,
+      "csi": 0.083
+    }
+  }
+}
